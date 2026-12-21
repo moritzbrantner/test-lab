@@ -12,12 +12,18 @@ Bun (latest stable) + TypeScript, no runtime dependencies.
 - `bun run check` — runs the fixture experiment; exits nonzero on any wrong result
   (`--out <dir>` writes per-backend JSON-lines evidence)
 - `bun run typecheck`
+- `bun run lab <list|run <id>|frontier --changed a,b|audit|compare --changed a,b|diagnose <id>> [--json]`
+  — M1 adaptive validation over the evidence corpus; `--changed` takes components or repo paths
 
 ## Layout
 
 - `src/world/` — stateful command engine experiment (#12): `model.ts` (contract),
   `oracle.ts` (independent spec over snapshots), `backends.ts` (reference + grid),
   `traces.ts`, `run.ts`, `experiment.ts`. This engine is the test subject that M1 (#1) reuses.
+- `src/validation/` — M1 (#1): `model.ts` (level/purpose/policy metadata), `corpus.ts`
+  (~30 tests over the world engine with impacts/dominates/diagnoses, plus path→component map),
+  `select.ts` (FRONTIER, DIAGNOSE, AUDIT, FRONTIER-vs-AUDIT comparison). Corpus tests take the
+  subject (backends) as input so defective fixtures are validated the same way.
 - `test/` — tests; deliberately defective backends live only in `test/fixtures/`.
 
 ## Conventions

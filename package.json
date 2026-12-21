@@ -4,6 +4,7 @@
   "type": "module",
   "scripts": {
     "check": "bun run src/cli.ts",
+    "lab": "bun run src/lab.ts",
     "test": "bun test",
     "typecheck": "tsc --noEmit"
   },
