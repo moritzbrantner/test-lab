@@ -12,8 +12,10 @@ Bun (latest stable) + TypeScript, no runtime dependencies.
 - `bun run check` — runs the fixture experiment; exits nonzero on any wrong result
   (`--out <dir>` writes per-backend JSON-lines evidence)
 - `bun run typecheck`
-- `bun run lab <list|run <id>|frontier --changed a,b|audit|compare --changed a,b|diagnose <id>> [--json]`
-  — M1 adaptive validation over the evidence corpus; `--changed` takes components or repo paths
+- `bun run lab <list|run <id>|frontier --changed a,b|audit|compare --changed a,b|diagnose <id>|selector-check> [--json]`
+  — M1/M2 adaptive validation over the evidence corpus; `--changed` takes components or repo paths.
+  `compare --actual a,b` classifies selector misses against the true change; `--emit-regression <id>`
+  prints them as a `SELECTOR_REGRESSIONS` case. Cost is counted in backend operations, never time.
 
 ## Layout
 
@@ -22,7 +24,9 @@ Bun (latest stable) + TypeScript, no runtime dependencies.
   `traces.ts`, `run.ts`, `experiment.ts`. This engine is the test subject that M1 (#1) reuses.
 - `src/validation/` — M1 (#1): `model.ts` (level/purpose/policy metadata), `corpus.ts`
   (~30 tests over the world engine with impacts/dominates/diagnoses, plus path→component map),
-  `select.ts` (FRONTIER, DIAGNOSE, AUDIT, FRONTIER-vs-AUDIT comparison). Corpus tests take the
+  `select.ts` (FRONTIER, DIAGNOSE, AUDIT, FRONTIER-vs-AUDIT comparison with detection stages,
+  metrics and selector-miss classes, M2 #2), `regressions.ts` (selector ratchets: a change must
+  reach given evidence; checked by `selector-check` and `bun test`). Corpus tests take the
   subject (backends) as input so defective fixtures are validated the same way.
 - `test/` — tests; deliberately defective backends live only in `test/fixtures/`.
 
