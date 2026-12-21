@@ -1,0 +1,14 @@
+{
+  "name": "test-lab",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "check": "bun run src/cli.ts",
+    "test": "bun test",
+    "typecheck": "tsc --noEmit"
+  },
+  "devDependencies": {
+    "@types/bun": "latest",
+    "typescript": "latest"
+  }
+}
