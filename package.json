@@ -5,7 +5,7 @@
   "scripts": {
     "check": "bun run src/cli.ts",
     "lab": "bun run src/lab.ts",
-    "test": "bun test",
+    "test": "bun test ./test",
     "typecheck": "tsc --noEmit"
   },
   "devDependencies": {

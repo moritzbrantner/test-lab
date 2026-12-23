@@ -1,0 +1,2249 @@
+[
+  {
+    "defect": "cell-border",
+    "tests": [
+      {
+        "id": "oracle.insert-validation",
+        "status": "pass",
+        "cost": 0
+      },
+      {
+        "id": "oracle.query-order",
+        "status": "pass",
+        "cost": 0
+      },
+      {
+        "id": "oracle.tick-reflection",
+        "status": "pass",
+        "cost": 0
+      },
+      {
+        "id": "oracle.contacts-pairs",
+        "status": "pass",
+        "cost": 0
+      },
+      {
+        "id": "fingerprint.canonical",
+        "status": "pass",
+        "cost": 0
+      },
+      {
+        "id": "backend.validation-errors",
+        "status": "pass",
+        "cost": 18
+      },
+      {
+        "id": "backend.insert-remove",
+        "status": "pass",
+        "cost": 16
+      },
+      {
+        "id": "backend.move",
+        "status": "pass",
+        "cost": 6
+      },
+      {
+        "id": "backend.tick-reflect",
+        "status": "pass",
+        "cost": 10
+      },
+      {
+        "id": "reference.neighbors",
+        "status": "pass",
+        "cost": 6
+      },
+      {
+        "id": "reference.contacts",
+        "status": "pass",
+        "cost": 7
+      },
+      {
+        "id": "grid.neighbors-cell-border",
+        "status": "fail",
+        "cost": 6
+      },
+      {
+        "id": "grid.neighbors-after-move",
+        "status": "fail",
+        "cost": 9
+      },
+      {
+        "id": "grid.contacts-cell-border",
+        "status": "fail",
+        "cost": 5
+      },
+      {
+        "id": "traces.seeded-deterministic",
+        "status": "pass",
+        "cost": 0
+      },
+      {
+        "id": "traces.fixture-shape",
+        "status": "pass",
+        "cost": 0
+      },
+      {
+        "id": "run.violation-detection",
+        "status": "pass",
+        "cost": 72
+      },
+      {
+        "id": "run.evidence-render",
+        "status": "pass",
+        "cost": 18
+      },
+      {
+        "id": "integration.lifecycle",
+        "status": "fail",
+        "cost": 72
+      },
+      {
+        "id": "integration.empty-world",
+        "status": "pass",
+        "cost": 36
+      },
+      {
+        "id": "integration.duplicate-ids",
+        "status": "pass",
+        "cost": 42
+      },
+      {
+        "id": "integration.invalid-mutations",
+        "status": "pass",
+        "cost": 90
+      },
+      {
+        "id": "integration.repeated-tick",
+        "status": "fail",
+        "cost": 1176
+      },
+      {
+        "id": "integration.seeded.reference",
+        "status": "pass",
+        "cost": 5400
+      },
+      {
+        "id": "integration.seeded.grid",
+        "status": "fail",
+        "cost": 1800
+      },
+      {
+        "id": "stress.long-seeded",
+        "status": "fail",
+        "cost": 12000
+      },
+      {
+        "id": "diagnostic.first-divergence",
+        "status": "fail",
+        "cost": 2400
+      },
+      {
+        "id": "diagnostic.grid-query-sweep",
+        "status": "fail",
+        "cost": 19
+      },
+      {
+        "id": "e2e.experiment",
+        "status": "fail",
+        "cost": 22032
+      },
+      {
+        "id": "e2e.cli-check",
+        "status": "pass",
+        "cost": 0
+      }
+    ],
+    "runs": [
+      {
+        "declared": "grid.query",
+        "agree": true,
+        "metrics": {
+          "corpus": 30,
+          "frontierSelected": 7,
+          "frontierSkipped": 23,
+          "frontierCost": 22052,
+          "auditCost": 45240,
+          "frontierFailures": 4,
+          "auditFailures": 10,
+          "diagnoseExpansion": 21,
+          "detectedByDiagnose": 5,
+          "detectedOnlyByAudit": 1,
+          "blockingSelectorFailures": 0
+        },
+        "detections": [
+          {
+            "id": "grid.neighbors-cell-border",
+            "stage": "frontier",
+            "miss": null
+          },
+          {
+            "id": "grid.neighbors-after-move",
+            "stage": "frontier",
+            "miss": null
+          },
+          {
+            "id": "grid.contacts-cell-border",
+            "stage": "frontier",
+            "miss": null
+          },
+          {
+            "id": "integration.lifecycle",
+            "stage": "diagnose",
+            "miss": null
+          },
+          {
+            "id": "integration.repeated-tick",
+            "stage": "diagnose",
+            "miss": null
+          },
+          {
+            "id": "integration.seeded.grid",
+            "stage": "diagnose",
+            "miss": null
+          },
+          {
+            "id": "stress.long-seeded",
+            "stage": "audit",
+            "miss": "unique-oracle-information"
+          },
+          {
+            "id": "diagnostic.first-divergence",
+            "stage": "diagnose",
+            "miss": null
+          },
+          {
+            "id": "diagnostic.grid-query-sweep",
+            "stage": "diagnose",
+            "miss": null
+          },
+          {
+            "id": "e2e.experiment",
+            "stage": "frontier",
+            "miss": null
+          }
+        ],
+        "decisions": [
+          {
+            "id": "oracle.insert-validation",
+            "kind": "mandatory",
+            "status": "pass"
+          },
+          {
+            "id": "oracle.query-order",
+            "kind": "not-impacted",
+            "status": null
+          },
+          {
+            "id": "oracle.tick-reflection",
+            "kind": "not-impacted",
+            "status": null
+          },
+          {
+            "id": "oracle.contacts-pairs",
+            "kind": "not-impacted",
+            "status": null
+          },
+          {
+            "id": "fingerprint.canonical",
+            "kind": "mandatory",
+            "status": "pass"
+          },
+          {
+            "id": "backend.validation-errors",
+            "kind": "not-impacted",
+            "status": null
+          },
+          {
+            "id": "backend.insert-remove",
+            "kind": "not-impacted",
+            "status": null
+          },
+          {
+            "id": "backend.move",
+            "kind": "not-impacted",
+            "status": null
+          },
+          {
+            "id": "backend.tick-reflect",
+            "kind": "not-impacted",
+            "status": null
+          },
+          {
+            "id": "reference.neighbors",
+            "kind": "not-impacted",
+            "status": null
+          },
+          {
+            "id": "reference.contacts",
+            "kind": "not-impacted",
+            "status": null
+          },
+          {
+            "id": "grid.neighbors-cell-border",
+            "kind": "impacted",
+            "status": "fail"
+          },
+          {
+            "id": "grid.neighbors-after-move",
+            "kind": "impacted",
+            "status": "fail"
+          },
+          {
+            "id": "grid.contacts-cell-border",
+            "kind": "impacted",
+            "status": "fail"
+          },
+          {
+            "id": "traces.seeded-deterministic",
+            "kind": "mandatory",
+            "status": "pass"
+          },
+          {
+            "id": "traces.fixture-shape",
+            "kind": "not-impacted",
+            "status": null
+          },
+          {
+            "id": "run.violation-detection",
+            "kind": "not-impacted",
+            "status": null
+          },
+          {
+            "id": "run.evidence-render",
+            "kind": "not-impacted",
+            "status": null
+          },
+          {
+            "id": "integration.lifecycle",
+            "kind": "dominated",
+            "status": null
+          },
+          {
+            "id": "integration.empty-world",
+            "kind": "not-impacted",
+            "status": null
+          },
+          {
+            "id": "integration.duplicate-ids",
+            "kind": "not-impacted",
+            "status": null
+          },
+          {
+            "id": "integration.invalid-mutations",
+            "kind": "not-impacted",
+            "status": null
+          },
+          {
+            "id": "integration.repeated-tick",
+            "kind": "dominated",
+            "status": null
+          },
+          {
+            "id": "integration.seeded.reference",
+            "kind": "not-impacted",
+            "status": null
+          },
+          {
+            "id": "integration.seeded.grid",
+            "kind": "dominated",
+            "status": null
+          },
+          {
+            "id": "stress.long-seeded",
+            "kind": "audit-only",
+            "status": null
+          },
+          {
+            "id": "diagnostic.first-divergence",
+            "kind": "diagnostic-only",
+            "status": null
+          },
+          {
+            "id": "diagnostic.grid-query-sweep",
+            "kind": "diagnostic-only",
+            "status": null
+          },
+          {
+            "id": "e2e.experiment",
+            "kind": "impacted",
+            "status": "fail"
+          },
+          {
+            "id": "e2e.cli-check",
+            "kind": "not-impacted",
+            "status": null
+          }
+        ]
+      },
+      {
+        "declared": "grid.index",
+        "agree": true,
+        "metrics": {
+          "corpus": 30,
+          "frontierSelected": 5,
+          "frontierSkipped": 25,
+          "frontierCost": 22041,
+          "auditCost": 45240,
+          "frontierFailures": 2,
+          "auditFailures": 10,
+          "diagnoseExpansion": 23,
+          "detectedByDiagnose": 7,
+          "detectedOnlyByAudit": 1,
+          "blockingSelectorFailures": 0
+        },
+        "detections": [
+          {
+            "id": "grid.neighbors-cell-border",
+            "stage": "diagnose",
+            "miss": null
+          },
+          {
+            "id": "grid.neighbors-after-move",
+            "stage": "frontier",
+            "miss": null
+          },
+          {
+            "id": "grid.contacts-cell-border",
+            "stage": "diagnose",
+            "miss": null
+          },
+          {
+            "id": "integration.lifecycle",
+            "stage": "diagnose",
+            "miss": null
+          },
+          {
+            "id": "integration.repeated-tick",
+            "stage": "diagnose",
+            "miss": null
+          },
+          {
+            "id": "integration.seeded.grid",
+            "stage": "diagnose",
+            "miss": null
+          },
+          {
+            "id": "stress.long-seeded",
+            "stage": "audit",
+            "miss": "unique-oracle-information"
+          },
+          {
+            "id": "diagnostic.first-divergence",
+            "stage": "diagnose",
+            "miss": null
+          },
+          {
+            "id": "diagnostic.grid-query-sweep",
+            "stage": "diagnose",
+            "miss": null
+          },
+          {
+            "id": "e2e.experiment",
+            "stage": "frontier",
+            "miss": null
+          }
+        ],
+        "decisions": [
+          {
+            "id": "oracle.insert-validation",
+            "kind": "mandatory",
+            "status": "pass"
+          },
+          {
+            "id": "oracle.query-order",
+            "kind": "not-impacted",
+            "status": null
+          },
+          {
+            "id": "oracle.tick-reflection",
+            "kind": "not-impacted",
+            "status": null
+          },
+          {
+            "id": "oracle.contacts-pairs",
+            "kind": "not-impacted",
+            "status": null
+          },
+          {
+            "id": "fingerprint.canonical",
+            "kind": "mandatory",
+            "status": "pass"
+          },
+          {
+            "id": "backend.validation-errors",
+            "kind": "not-impacted",
+            "status": null
+          },
+          {
+            "id": "backend.insert-remove",
+            "kind": "not-impacted",
+            "status": null
+          },
+          {
+            "id": "backend.move",
+            "kind": "not-impacted",
+            "status": null
+          },
+          {
+            "id": "backend.tick-reflect",
+            "kind": "not-impacted",
+            "status": null
+          },
+          {
+            "id": "reference.neighbors",
+            "kind": "not-impacted",
+            "status": null
+          },
+          {
+            "id": "reference.contacts",
+            "kind": "not-impacted",
+            "status": null
+          },
+          {
+            "id": "grid.neighbors-cell-border",
+            "kind": "not-impacted",
+            "status": null
+          },
+          {
+            "id": "grid.neighbors-after-move",
+            "kind": "impacted",
+            "status": "fail"
+          },
+          {
+            "id": "grid.contacts-cell-border",
+            "kind": "not-impacted",
+            "status": null
+          },
+          {
+            "id": "traces.seeded-deterministic",
+            "kind": "mandatory",
+            "status": "pass"
+          },
+          {
+            "id": "traces.fixture-shape",
+            "kind": "not-impacted",
+            "status": null
+          },
+          {
+            "id": "run.violation-detection",
+            "kind": "not-impacted",
+            "status": null
+          },
+          {
+            "id": "run.evidence-render",
+            "kind": "not-impacted",
+            "status": null
+          },
+          {
+            "id": "integration.lifecycle",
+            "kind": "dominated",
+            "status": null
+          },
+          {
+            "id": "integration.empty-world",
+            "kind": "not-impacted",
+            "status": null
+          },
+          {
+            "id": "integration.duplicate-ids",
+            "kind": "dominated",
+            "status": null
+          },
+          {
+            "id": "integration.invalid-mutations",
+            "kind": "not-impacted",
+            "status": null
+          },
+          {
+            "id": "integration.repeated-tick",
+            "kind": "dominated",
+            "status": null
+          },
+          {
+            "id": "integration.seeded.reference",
+            "kind": "not-impacted",
+            "status": null
+          },
+          {
+            "id": "integration.seeded.grid",
+            "kind": "dominated",
+            "status": null
+          },
+          {
+            "id": "stress.long-seeded",
+            "kind": "audit-only",
+            "status": null
+          },
+          {
+            "id": "diagnostic.first-divergence",
+            "kind": "diagnostic-only",
+            "status": null
+          },
+          {
+            "id": "diagnostic.grid-query-sweep",
+            "kind": "diagnostic-only",
+            "status": null
+          },
+          {
+            "id": "e2e.experiment",
+            "kind": "impacted",
+            "status": "fail"
+          },
+          {
+            "id": "e2e.cli-check",
+            "kind": "not-impacted",
+            "status": null
+          }
+        ]
+      },
+      {
+        "declared": "ROADMAP.md",
+        "agree": false,
+        "metrics": {
+          "corpus": 30,
+          "frontierSelected": 3,
+          "frontierSkipped": 27,
+          "frontierCost": 0,
+          "auditCost": 45240,
+          "frontierFailures": 0,
+          "auditFailures": 10,
+          "diagnoseExpansion": 0,
+          "detectedByDiagnose": 0,
+          "detectedOnlyByAudit": 10,
+          "blockingSelectorFailures": 10
+        },
+        "detections": [
+          {
+            "id": "grid.neighbors-cell-border",
+            "stage": "audit",
+            "miss": "undeclared-change"
+          },
+          {
+            "id": "grid.neighbors-after-move",
+            "stage": "audit",
+            "miss": "undeclared-change"
+          },
+          {
+            "id": "grid.contacts-cell-border",
+            "stage": "audit",
+            "miss": "undeclared-change"
+          },
+          {
+            "id": "integration.lifecycle",
+            "stage": "audit",
+            "miss": "undeclared-change"
+          },
+          {
+            "id": "integration.repeated-tick",
+            "stage": "audit",
+            "miss": "undeclared-change"
+          },
+          {
+            "id": "integration.seeded.grid",
+            "stage": "audit",
+            "miss": "undeclared-change"
+          },
+          {
+            "id": "stress.long-seeded",
+            "stage": "audit",
+            "miss": "undeclared-change"
+          },
+          {
+            "id": "diagnostic.first-divergence",
+            "stage": "audit",
+            "miss": "undeclared-change"
+          },
+          {
+            "id": "diagnostic.grid-query-sweep",
+            "stage": "audit",
+            "miss": "undeclared-change"
+          },
+          {
+            "id": "e2e.experiment",
+            "stage": "audit",
+            "miss": "undeclared-change"
+          }
+        ],
+        "decisions": [
+          {
+            "id": "oracle.insert-validation",
+            "kind": "mandatory",
+            "status": "pass"
+          },
+          {
+            "id": "oracle.query-order",
+            "kind": "not-impacted",
+            "status": null
+          },
+          {
+            "id": "oracle.tick-reflection",
+            "kind": "not-impacted",
+            "status": null
+          },
+          {
+            "id": "oracle.contacts-pairs",
+            "kind": "not-impacted",
+            "status": null
+          },
+          {
+            "id": "fingerprint.canonical",
+            "kind": "mandatory",
+            "status": "pass"
+          },
+          {
+            "id": "backend.validation-errors",
+            "kind": "not-impacted",
+            "status": null
+          },
+          {
+            "id": "backend.insert-remove",
+            "kind": "not-impacted",
+            "status": null
+          },
+          {
+            "id": "backend.move",
+            "kind": "not-impacted",
+            "status": null
+          },
+          {
+            "id": "backend.tick-reflect",
+            "kind": "not-impacted",
+            "status": null
+          },
+          {
+            "id": "reference.neighbors",
+            "kind": "not-impacted",
+            "status": null
+          },
+          {
+            "id": "reference.contacts",
+            "kind": "not-impacted",
+            "status": null
+          },
+          {
+            "id": "grid.neighbors-cell-border",
+            "kind": "not-impacted",
+            "status": null
+          },
+          {
+            "id": "grid.neighbors-after-move",
+            "kind": "not-impacted",
+            "status": null
+          },
+          {
+            "id": "grid.contacts-cell-border",
+            "kind": "not-impacted",
+            "status": null
+          },
+          {
+            "id": "traces.seeded-deterministic",
+            "kind": "mandatory",
+            "status": "pass"
+          },
+          {
+            "id": "traces.fixture-shape",
+            "kind": "not-impacted",
+            "status": null
+          },
+          {
+            "id": "run.violation-detection",
+            "kind": "not-impacted",
+            "status": null
+          },
+          {
+            "id": "run.evidence-render",
+            "kind": "not-impacted",
+            "status": null
+          },
+          {
+            "id": "integration.lifecycle",
+            "kind": "not-impacted",
+            "status": null
+          },
+          {
+            "id": "integration.empty-world",
+            "kind": "not-impacted",
+            "status": null
+          },
+          {
+            "id": "integration.duplicate-ids",
+            "kind": "not-impacted",
+            "status": null
+          },
+          {
+            "id": "integration.invalid-mutations",
+            "kind": "not-impacted",
+            "status": null
+          },
+          {
+            "id": "integration.repeated-tick",
+            "kind": "not-impacted",
+            "status": null
+          },
+          {
+            "id": "integration.seeded.reference",
+            "kind": "not-impacted",
+            "status": null
+          },
+          {
+            "id": "integration.seeded.grid",
+            "kind": "not-impacted",
+            "status": null
+          },
+          {
+            "id": "stress.long-seeded",
+            "kind": "not-impacted",
+            "status": null
+          },
+          {
+            "id": "diagnostic.first-divergence",
+            "kind": "not-impacted",
+            "status": null
+          },
+          {
+            "id": "diagnostic.grid-query-sweep",
+            "kind": "not-impacted",
+            "status": null
+          },
+          {
+            "id": "e2e.experiment",
+            "kind": "not-impacted",
+            "status": null
+          },
+          {
+            "id": "e2e.cli-check",
+            "kind": "not-impacted",
+            "status": null
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "defect": "stale-move",
+    "tests": [
+      {
+        "id": "oracle.insert-validation",
+        "status": "pass",
+        "cost": 0
+      },
+      {
+        "id": "oracle.query-order",
+        "status": "pass",
+        "cost": 0
+      },
+      {
+        "id": "oracle.tick-reflection",
+        "status": "pass",
+        "cost": 0
+      },
+      {
+        "id": "oracle.contacts-pairs",
+        "status": "pass",
+        "cost": 0
+      },
+      {
+        "id": "fingerprint.canonical",
+        "status": "pass",
+        "cost": 0
+      },
+      {
+        "id": "backend.validation-errors",
+        "status": "pass",
+        "cost": 18
+      },
+      {
+        "id": "backend.insert-remove",
+        "status": "pass",
+        "cost": 16
+      },
+      {
+        "id": "backend.move",
+        "status": "pass",
+        "cost": 6
+      },
+      {
+        "id": "backend.tick-reflect",
+        "status": "pass",
+        "cost": 10
+      },
+      {
+        "id": "reference.neighbors",
+        "status": "pass",
+        "cost": 6
+      },
+      {
+        "id": "reference.contacts",
+        "status": "pass",
+        "cost": 7
+      },
+      {
+        "id": "grid.neighbors-cell-border",
+        "status": "pass",
+        "cost": 6
+      },
+      {
+        "id": "grid.neighbors-after-move",
+        "status": "fail",
+        "cost": 8
+      },
+      {
+        "id": "grid.contacts-cell-border",
+        "status": "pass",
+        "cost": 5
+      },
+      {
+        "id": "traces.seeded-deterministic",
+        "status": "pass",
+        "cost": 0
+      },
+      {
+        "id": "traces.fixture-shape",
+        "status": "pass",
+        "cost": 0
+      },
+      {
+        "id": "run.violation-detection",
+        "status": "pass",
+        "cost": 72
+      },
+      {
+        "id": "run.evidence-render",
+        "status": "pass",
+        "cost": 18
+      },
+      {
+        "id": "integration.lifecycle",
+        "status": "fail",
+        "cost": 72
+      },
+      {
+        "id": "integration.empty-world",
+        "status": "pass",
+        "cost": 36
+      },
+      {
+        "id": "integration.duplicate-ids",
+        "status": "pass",
+        "cost": 42
+      },
+      {
+        "id": "integration.invalid-mutations",
+        "status": "pass",
+        "cost": 90
+      },
+      {
+        "id": "integration.repeated-tick",
+        "status": "pass",
+        "cost": 1176
+      },
+      {
+        "id": "integration.seeded.reference",
+        "status": "pass",
+        "cost": 5400
+      },
+      {
+        "id": "integration.seeded.grid",
+        "status": "fail",
+        "cost": 61
+      },
+      {
+        "id": "stress.long-seeded",
+        "status": "fail",
+        "cost": 9025
+      },
+      {
+        "id": "diagnostic.first-divergence",
+        "status": "fail",
+        "cost": 1399
+      },
+      {
+        "id": "diagnostic.grid-query-sweep",
+        "status": "pass",
+        "cost": 96
+      },
+      {
+        "id": "e2e.experiment",
+        "status": "fail",
+        "cost": 13862
+      },
+      {
+        "id": "e2e.cli-check",
+        "status": "pass",
+        "cost": 0
+      }
+    ],
+    "runs": [
+      {
+        "declared": "grid.query",
+        "agree": true,
+        "metrics": {
+          "corpus": 30,
+          "frontierSelected": 7,
+          "frontierSkipped": 23,
+          "frontierCost": 13881,
+          "auditCost": 31431,
+          "frontierFailures": 2,
+          "auditFailures": 6,
+          "diagnoseExpansion": 21,
+          "detectedByDiagnose": 3,
+          "detectedOnlyByAudit": 1,
+          "blockingSelectorFailures": 0
+        },
+        "detections": [
+          {
+            "id": "grid.neighbors-after-move",
+            "stage": "frontier",
+            "miss": null
+          },
+          {
+            "id": "integration.lifecycle",
+            "stage": "diagnose",
+            "miss": null
+          },
+          {
+            "id": "integration.seeded.grid",
+            "stage": "diagnose",
+            "miss": null
+          },
+          {
+            "id": "stress.long-seeded",
+            "stage": "audit",
+            "miss": "unique-oracle-information"
+          },
+          {
+            "id": "diagnostic.first-divergence",
+            "stage": "diagnose",
+            "miss": null
+          },
+          {
+            "id": "e2e.experiment",
+            "stage": "frontier",
+            "miss": null
+          }
+        ],
+        "decisions": [
+          {
+            "id": "oracle.insert-validation",
+            "kind": "mandatory",
+            "status": "pass"
+          },
+          {
+            "id": "oracle.query-order",
+            "kind": "not-impacted",
+            "status": null
+          },
+          {
+            "id": "oracle.tick-reflection",
+            "kind": "not-impacted",
+            "status": null
+          },
+          {
+            "id": "oracle.contacts-pairs",
+            "kind": "not-impacted",
+            "status": null
+          },
+          {
+            "id": "fingerprint.canonical",
+            "kind": "mandatory",
+            "status": "pass"
+          },
+          {
+            "id": "backend.validation-errors",
+            "kind": "not-impacted",
+            "status": null
+          },
+          {
+            "id": "backend.insert-remove",
+            "kind": "not-impacted",
+            "status": null
+          },
+          {
+            "id": "backend.move",
+            "kind": "not-impacted",
+            "status": null
+          },
+          {
+            "id": "backend.tick-reflect",
+            "kind": "not-impacted",
+            "status": null
+          },
+          {
+            "id": "reference.neighbors",
+            "kind": "not-impacted",
+            "status": null
+          },
+          {
+            "id": "reference.contacts",
+            "kind": "not-impacted",
+            "status": null
+          },
+          {
+            "id": "grid.neighbors-cell-border",
+            "kind": "impacted",
+            "status": "pass"
+          },
+          {
+            "id": "grid.neighbors-after-move",
+            "kind": "impacted",
+            "status": "fail"
+          },
+          {
+            "id": "grid.contacts-cell-border",
+            "kind": "impacted",
+            "status": "pass"
+          },
+          {
+            "id": "traces.seeded-deterministic",
+            "kind": "mandatory",
+            "status": "pass"
+          },
+          {
+            "id": "traces.fixture-shape",
+            "kind": "not-impacted",
+            "status": null
+          },
+          {
+            "id": "run.violation-detection",
+            "kind": "not-impacted",
+            "status": null
+          },
+          {
+            "id": "run.evidence-render",
+            "kind": "not-impacted",
+            "status": null
+          },
+          {
+            "id": "integration.lifecycle",
+            "kind": "dominated",
+            "status": null
+          },
+          {
+            "id": "integration.empty-world",
+            "kind": "not-impacted",
+            "status": null
+          },
+          {
+            "id": "integration.duplicate-ids",
+            "kind": "not-impacted",
+            "status": null
+          },
+          {
+            "id": "integration.invalid-mutations",
+            "kind": "not-impacted",
+            "status": null
+          },
+          {
+            "id": "integration.repeated-tick",
+            "kind": "dominated",
+            "status": null
+          },
+          {
+            "id": "integration.seeded.reference",
+            "kind": "not-impacted",
+            "status": null
+          },
+          {
+            "id": "integration.seeded.grid",
+            "kind": "dominated",
+            "status": null
+          },
+          {
+            "id": "stress.long-seeded",
+            "kind": "audit-only",
+            "status": null
+          },
+          {
+            "id": "diagnostic.first-divergence",
+            "kind": "diagnostic-only",
+            "status": null
+          },
+          {
+            "id": "diagnostic.grid-query-sweep",
+            "kind": "diagnostic-only",
+            "status": null
+          },
+          {
+            "id": "e2e.experiment",
+            "kind": "impacted",
+            "status": "fail"
+          },
+          {
+            "id": "e2e.cli-check",
+            "kind": "not-impacted",
+            "status": null
+          }
+        ]
+      },
+      {
+        "declared": "grid.index",
+        "agree": true,
+        "metrics": {
+          "corpus": 30,
+          "frontierSelected": 5,
+          "frontierSkipped": 25,
+          "frontierCost": 13870,
+          "auditCost": 31431,
+          "frontierFailures": 2,
+          "auditFailures": 6,
+          "diagnoseExpansion": 21,
+          "detectedByDiagnose": 3,
+          "detectedOnlyByAudit": 1,
+          "blockingSelectorFailures": 0
+        },
+        "detections": [
+          {
+            "id": "grid.neighbors-after-move",
+            "stage": "frontier",
+            "miss": null
+          },
+          {
+            "id": "integration.lifecycle",
+            "stage": "diagnose",
+            "miss": null
+          },
+          {
+            "id": "integration.seeded.grid",
+            "stage": "diagnose",
+            "miss": null
+          },
+          {
+            "id": "stress.long-seeded",
+            "stage": "audit",
+            "miss": "unique-oracle-information"
+          },
+          {
+            "id": "diagnostic.first-divergence",
+            "stage": "diagnose",
+            "miss": null
+          },
+          {
+            "id": "e2e.experiment",
+            "stage": "frontier",
+            "miss": null
+          }
+        ],
+        "decisions": [
+          {
+            "id": "oracle.insert-validation",
+            "kind": "mandatory",
+            "status": "pass"
+          },
+          {
+            "id": "oracle.query-order",
+            "kind": "not-impacted",
+            "status": null
+          },
+          {
+            "id": "oracle.tick-reflection",
+            "kind": "not-impacted",
+            "status": null
+          },
+          {
+            "id": "oracle.contacts-pairs",
+            "kind": "not-impacted",
+            "status": null
+          },
+          {
+            "id": "fingerprint.canonical",
+            "kind": "mandatory",
+            "status": "pass"
+          },
+          {
+            "id": "backend.validation-errors",
+            "kind": "not-impacted",
+            "status": null
+          },
+          {
+            "id": "backend.insert-remove",
+            "kind": "not-impacted",
+            "status": null
+          },
+          {
+            "id": "backend.move",
+            "kind": "not-impacted",
+            "status": null
+          },
+          {
+            "id": "backend.tick-reflect",
+            "kind": "not-impacted",
+            "status": null
+          },
+          {
+            "id": "reference.neighbors",
+            "kind": "not-impacted",
+            "status": null
+          },
+          {
+            "id": "reference.contacts",
+            "kind": "not-impacted",
+            "status": null
+          },
+          {
+            "id": "grid.neighbors-cell-border",
+            "kind": "not-impacted",
+            "status": null
+          },
+          {
+            "id": "grid.neighbors-after-move",
+            "kind": "impacted",
+            "status": "fail"
+          },
+          {
+            "id": "grid.contacts-cell-border",
+            "kind": "not-impacted",
+            "status": null
+          },
+          {
+            "id": "traces.seeded-deterministic",
+            "kind": "mandatory",
+            "status": "pass"
+          },
+          {
+            "id": "traces.fixture-shape",
+            "kind": "not-impacted",
+            "status": null
+          },
+          {
+            "id": "run.violation-detection",
+            "kind": "not-impacted",
+            "status": null
+          },
+          {
+            "id": "run.evidence-render",
+            "kind": "not-impacted",
+            "status": null
+          },
+          {
+            "id": "integration.lifecycle",
+            "kind": "dominated",
+            "status": null
+          },
+          {
+            "id": "integration.empty-world",
+            "kind": "not-impacted",
+            "status": null
+          },
+          {
+            "id": "integration.duplicate-ids",
+            "kind": "dominated",
+            "status": null
+          },
+          {
+            "id": "integration.invalid-mutations",
+            "kind": "not-impacted",
+            "status": null
+          },
+          {
+            "id": "integration.repeated-tick",
+            "kind": "dominated",
+            "status": null
+          },
+          {
+            "id": "integration.seeded.reference",
+            "kind": "not-impacted",
+            "status": null
+          },
+          {
+            "id": "integration.seeded.grid",
+            "kind": "dominated",
+            "status": null
+          },
+          {
+            "id": "stress.long-seeded",
+            "kind": "audit-only",
+            "status": null
+          },
+          {
+            "id": "diagnostic.first-divergence",
+            "kind": "diagnostic-only",
+            "status": null
+          },
+          {
+            "id": "diagnostic.grid-query-sweep",
+            "kind": "diagnostic-only",
+            "status": null
+          },
+          {
+            "id": "e2e.experiment",
+            "kind": "impacted",
+            "status": "fail"
+          },
+          {
+            "id": "e2e.cli-check",
+            "kind": "not-impacted",
+            "status": null
+          }
+        ]
+      },
+      {
+        "declared": "ROADMAP.md",
+        "agree": false,
+        "metrics": {
+          "corpus": 30,
+          "frontierSelected": 3,
+          "frontierSkipped": 27,
+          "frontierCost": 0,
+          "auditCost": 31431,
+          "frontierFailures": 0,
+          "auditFailures": 6,
+          "diagnoseExpansion": 0,
+          "detectedByDiagnose": 0,
+          "detectedOnlyByAudit": 6,
+          "blockingSelectorFailures": 6
+        },
+        "detections": [
+          {
+            "id": "grid.neighbors-after-move",
+            "stage": "audit",
+            "miss": "undeclared-change"
+          },
+          {
+            "id": "integration.lifecycle",
+            "stage": "audit",
+            "miss": "undeclared-change"
+          },
+          {
+            "id": "integration.seeded.grid",
+            "stage": "audit",
+            "miss": "undeclared-change"
+          },
+          {
+            "id": "stress.long-seeded",
+            "stage": "audit",
+            "miss": "undeclared-change"
+          },
+          {
+            "id": "diagnostic.first-divergence",
+            "stage": "audit",
+            "miss": "undeclared-change"
+          },
+          {
+            "id": "e2e.experiment",
+            "stage": "audit",
+            "miss": "undeclared-change"
+          }
+        ],
+        "decisions": [
+          {
+            "id": "oracle.insert-validation",
+            "kind": "mandatory",
+            "status": "pass"
+          },
+          {
+            "id": "oracle.query-order",
+            "kind": "not-impacted",
+            "status": null
+          },
+          {
+            "id": "oracle.tick-reflection",
+            "kind": "not-impacted",
+            "status": null
+          },
+          {
+            "id": "oracle.contacts-pairs",
+            "kind": "not-impacted",
+            "status": null
+          },
+          {
+            "id": "fingerprint.canonical",
+            "kind": "mandatory",
+            "status": "pass"
+          },
+          {
+            "id": "backend.validation-errors",
+            "kind": "not-impacted",
+            "status": null
+          },
+          {
+            "id": "backend.insert-remove",
+            "kind": "not-impacted",
+            "status": null
+          },
+          {
+            "id": "backend.move",
+            "kind": "not-impacted",
+            "status": null
+          },
+          {
+            "id": "backend.tick-reflect",
+            "kind": "not-impacted",
+            "status": null
+          },
+          {
+            "id": "reference.neighbors",
+            "kind": "not-impacted",
+            "status": null
+          },
+          {
+            "id": "reference.contacts",
+            "kind": "not-impacted",
+            "status": null
+          },
+          {
+            "id": "grid.neighbors-cell-border",
+            "kind": "not-impacted",
+            "status": null
+          },
+          {
+            "id": "grid.neighbors-after-move",
+            "kind": "not-impacted",
+            "status": null
+          },
+          {
+            "id": "grid.contacts-cell-border",
+            "kind": "not-impacted",
+            "status": null
+          },
+          {
+            "id": "traces.seeded-deterministic",
+            "kind": "mandatory",
+            "status": "pass"
+          },
+          {
+            "id": "traces.fixture-shape",
+            "kind": "not-impacted",
+            "status": null
+          },
+          {
+            "id": "run.violation-detection",
+            "kind": "not-impacted",
+            "status": null
+          },
+          {
+            "id": "run.evidence-render",
+            "kind": "not-impacted",
+            "status": null
+          },
+          {
+            "id": "integration.lifecycle",
+            "kind": "not-impacted",
+            "status": null
+          },
+          {
+            "id": "integration.empty-world",
+            "kind": "not-impacted",
+            "status": null
+          },
+          {
+            "id": "integration.duplicate-ids",
+            "kind": "not-impacted",
+            "status": null
+          },
+          {
+            "id": "integration.invalid-mutations",
+            "kind": "not-impacted",
+            "status": null
+          },
+          {
+            "id": "integration.repeated-tick",
+            "kind": "not-impacted",
+            "status": null
+          },
+          {
+            "id": "integration.seeded.reference",
+            "kind": "not-impacted",
+            "status": null
+          },
+          {
+            "id": "integration.seeded.grid",
+            "kind": "not-impacted",
+            "status": null
+          },
+          {
+            "id": "stress.long-seeded",
+            "kind": "not-impacted",
+            "status": null
+          },
+          {
+            "id": "diagnostic.first-divergence",
+            "kind": "not-impacted",
+            "status": null
+          },
+          {
+            "id": "diagnostic.grid-query-sweep",
+            "kind": "not-impacted",
+            "status": null
+          },
+          {
+            "id": "e2e.experiment",
+            "kind": "not-impacted",
+            "status": null
+          },
+          {
+            "id": "e2e.cli-check",
+            "kind": "not-impacted",
+            "status": null
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "defect": "none",
+    "tests": [
+      {
+        "id": "oracle.insert-validation",
+        "status": "pass",
+        "cost": 0
+      },
+      {
+        "id": "oracle.query-order",
+        "status": "pass",
+        "cost": 0
+      },
+      {
+        "id": "oracle.tick-reflection",
+        "status": "pass",
+        "cost": 0
+      },
+      {
+        "id": "oracle.contacts-pairs",
+        "status": "pass",
+        "cost": 0
+      },
+      {
+        "id": "fingerprint.canonical",
+        "status": "pass",
+        "cost": 0
+      },
+      {
+        "id": "backend.validation-errors",
+        "status": "pass",
+        "cost": 18
+      },
+      {
+        "id": "backend.insert-remove",
+        "status": "pass",
+        "cost": 16
+      },
+      {
+        "id": "backend.move",
+        "status": "pass",
+        "cost": 6
+      },
+      {
+        "id": "backend.tick-reflect",
+        "status": "pass",
+        "cost": 10
+      },
+      {
+        "id": "reference.neighbors",
+        "status": "pass",
+        "cost": 6
+      },
+      {
+        "id": "reference.contacts",
+        "status": "pass",
+        "cost": 7
+      },
+      {
+        "id": "grid.neighbors-cell-border",
+        "status": "pass",
+        "cost": 6
+      },
+      {
+        "id": "grid.neighbors-after-move",
+        "status": "pass",
+        "cost": 9
+      },
+      {
+        "id": "grid.contacts-cell-border",
+        "status": "pass",
+        "cost": 5
+      },
+      {
+        "id": "traces.seeded-deterministic",
+        "status": "pass",
+        "cost": 0
+      },
+      {
+        "id": "traces.fixture-shape",
+        "status": "pass",
+        "cost": 0
+      },
+      {
+        "id": "run.violation-detection",
+        "status": "pass",
+        "cost": 72
+      },
+      {
+        "id": "run.evidence-render",
+        "status": "pass",
+        "cost": 18
+      },
+      {
+        "id": "integration.lifecycle",
+        "status": "pass",
+        "cost": 72
+      },
+      {
+        "id": "integration.empty-world",
+        "status": "pass",
+        "cost": 36
+      },
+      {
+        "id": "integration.duplicate-ids",
+        "status": "pass",
+        "cost": 42
+      },
+      {
+        "id": "integration.invalid-mutations",
+        "status": "pass",
+        "cost": 90
+      },
+      {
+        "id": "integration.repeated-tick",
+        "status": "pass",
+        "cost": 1176
+      },
+      {
+        "id": "integration.seeded.reference",
+        "status": "pass",
+        "cost": 5400
+      },
+      {
+        "id": "integration.seeded.grid",
+        "status": "pass",
+        "cost": 5400
+      },
+      {
+        "id": "stress.long-seeded",
+        "status": "pass",
+        "cost": 18000
+      },
+      {
+        "id": "diagnostic.first-divergence",
+        "status": "pass",
+        "cost": 9600
+      },
+      {
+        "id": "diagnostic.grid-query-sweep",
+        "status": "pass",
+        "cost": 96
+      },
+      {
+        "id": "e2e.experiment",
+        "status": "pass",
+        "cost": 22032
+      },
+      {
+        "id": "e2e.cli-check",
+        "status": "pass",
+        "cost": 0
+      }
+    ],
+    "runs": [
+      {
+        "declared": "grid.query",
+        "agree": true,
+        "metrics": {
+          "corpus": 30,
+          "frontierSelected": 7,
+          "frontierSkipped": 23,
+          "frontierCost": 22052,
+          "auditCost": 62117,
+          "frontierFailures": 0,
+          "auditFailures": 0,
+          "diagnoseExpansion": 0,
+          "detectedByDiagnose": 0,
+          "detectedOnlyByAudit": 0,
+          "blockingSelectorFailures": 0
+        },
+        "detections": [],
+        "decisions": [
+          {
+            "id": "oracle.insert-validation",
+            "kind": "mandatory",
+            "status": "pass"
+          },
+          {
+            "id": "oracle.query-order",
+            "kind": "not-impacted",
+            "status": null
+          },
+          {
+            "id": "oracle.tick-reflection",
+            "kind": "not-impacted",
+            "status": null
+          },
+          {
+            "id": "oracle.contacts-pairs",
+            "kind": "not-impacted",
+            "status": null
+          },
+          {
+            "id": "fingerprint.canonical",
+            "kind": "mandatory",
+            "status": "pass"
+          },
+          {
+            "id": "backend.validation-errors",
+            "kind": "not-impacted",
+            "status": null
+          },
+          {
+            "id": "backend.insert-remove",
+            "kind": "not-impacted",
+            "status": null
+          },
+          {
+            "id": "backend.move",
+            "kind": "not-impacted",
+            "status": null
+          },
+          {
+            "id": "backend.tick-reflect",
+            "kind": "not-impacted",
+            "status": null
+          },
+          {
+            "id": "reference.neighbors",
+            "kind": "not-impacted",
+            "status": null
+          },
+          {
+            "id": "reference.contacts",
+            "kind": "not-impacted",
+            "status": null
+          },
+          {
+            "id": "grid.neighbors-cell-border",
+            "kind": "impacted",
+            "status": "pass"
+          },
+          {
+            "id": "grid.neighbors-after-move",
+            "kind": "impacted",
+            "status": "pass"
+          },
+          {
+            "id": "grid.contacts-cell-border",
+            "kind": "impacted",
+            "status": "pass"
+          },
+          {
+            "id": "traces.seeded-deterministic",
+            "kind": "mandatory",
+            "status": "pass"
+          },
+          {
+            "id": "traces.fixture-shape",
+            "kind": "not-impacted",
+            "status": null
+          },
+          {
+            "id": "run.violation-detection",
+            "kind": "not-impacted",
+            "status": null
+          },
+          {
+            "id": "run.evidence-render",
+            "kind": "not-impacted",
+            "status": null
+          },
+          {
+            "id": "integration.lifecycle",
+            "kind": "dominated",
+            "status": null
+          },
+          {
+            "id": "integration.empty-world",
+            "kind": "not-impacted",
+            "status": null
+          },
+          {
+            "id": "integration.duplicate-ids",
+            "kind": "not-impacted",
+            "status": null
+          },
+          {
+            "id": "integration.invalid-mutations",
+            "kind": "not-impacted",
+            "status": null
+          },
+          {
+            "id": "integration.repeated-tick",
+            "kind": "dominated",
+            "status": null
+          },
+          {
+            "id": "integration.seeded.reference",
+            "kind": "not-impacted",
+            "status": null
+          },
+          {
+            "id": "integration.seeded.grid",
+            "kind": "dominated",
+            "status": null
+          },
+          {
+            "id": "stress.long-seeded",
+            "kind": "audit-only",
+            "status": null
+          },
+          {
+            "id": "diagnostic.first-divergence",
+            "kind": "diagnostic-only",
+            "status": null
+          },
+          {
+            "id": "diagnostic.grid-query-sweep",
+            "kind": "diagnostic-only",
+            "status": null
+          },
+          {
+            "id": "e2e.experiment",
+            "kind": "impacted",
+            "status": "pass"
+          },
+          {
+            "id": "e2e.cli-check",
+            "kind": "not-impacted",
+            "status": null
+          }
+        ]
+      },
+      {
+        "declared": "grid.index",
+        "agree": true,
+        "metrics": {
+          "corpus": 30,
+          "frontierSelected": 5,
+          "frontierSkipped": 25,
+          "frontierCost": 22041,
+          "auditCost": 62117,
+          "frontierFailures": 0,
+          "auditFailures": 0,
+          "diagnoseExpansion": 0,
+          "detectedByDiagnose": 0,
+          "detectedOnlyByAudit": 0,
+          "blockingSelectorFailures": 0
+        },
+        "detections": [],
+        "decisions": [
+          {
+            "id": "oracle.insert-validation",
+            "kind": "mandatory",
+            "status": "pass"
+          },
+          {
+            "id": "oracle.query-order",
+            "kind": "not-impacted",
+            "status": null
+          },
+          {
+            "id": "oracle.tick-reflection",
+            "kind": "not-impacted",
+            "status": null
+          },
+          {
+            "id": "oracle.contacts-pairs",
+            "kind": "not-impacted",
+            "status": null
+          },
+          {
+            "id": "fingerprint.canonical",
+            "kind": "mandatory",
+            "status": "pass"
+          },
+          {
+            "id": "backend.validation-errors",
+            "kind": "not-impacted",
+            "status": null
+          },
+          {
+            "id": "backend.insert-remove",
+            "kind": "not-impacted",
+            "status": null
+          },
+          {
+            "id": "backend.move",
+            "kind": "not-impacted",
+            "status": null
+          },
+          {
+            "id": "backend.tick-reflect",
+            "kind": "not-impacted",
+            "status": null
+          },
+          {
+            "id": "reference.neighbors",
+            "kind": "not-impacted",
+            "status": null
+          },
+          {
+            "id": "reference.contacts",
+            "kind": "not-impacted",
+            "status": null
+          },
+          {
+            "id": "grid.neighbors-cell-border",
+            "kind": "not-impacted",
+            "status": null
+          },
+          {
+            "id": "grid.neighbors-after-move",
+            "kind": "impacted",
+            "status": "pass"
+          },
+          {
+            "id": "grid.contacts-cell-border",
+            "kind": "not-impacted",
+            "status": null
+          },
+          {
+            "id": "traces.seeded-deterministic",
+            "kind": "mandatory",
+            "status": "pass"
+          },
+          {
+            "id": "traces.fixture-shape",
+            "kind": "not-impacted",
+            "status": null
+          },
+          {
+            "id": "run.violation-detection",
+            "kind": "not-impacted",
+            "status": null
+          },
+          {
+            "id": "run.evidence-render",
+            "kind": "not-impacted",
+            "status": null
+          },
+          {
+            "id": "integration.lifecycle",
+            "kind": "dominated",
+            "status": null
+          },
+          {
+            "id": "integration.empty-world",
+            "kind": "not-impacted",
+            "status": null
+          },
+          {
+            "id": "integration.duplicate-ids",
+            "kind": "dominated",
+            "status": null
+          },
+          {
+            "id": "integration.invalid-mutations",
+            "kind": "not-impacted",
+            "status": null
+          },
+          {
+            "id": "integration.repeated-tick",
+            "kind": "dominated",
+            "status": null
+          },
+          {
+            "id": "integration.seeded.reference",
+            "kind": "not-impacted",
+            "status": null
+          },
+          {
+            "id": "integration.seeded.grid",
+            "kind": "dominated",
+            "status": null
+          },
+          {
+            "id": "stress.long-seeded",
+            "kind": "audit-only",
+            "status": null
+          },
+          {
+            "id": "diagnostic.first-divergence",
+            "kind": "diagnostic-only",
+            "status": null
+          },
+          {
+            "id": "diagnostic.grid-query-sweep",
+            "kind": "diagnostic-only",
+            "status": null
+          },
+          {
+            "id": "e2e.experiment",
+            "kind": "impacted",
+            "status": "pass"
+          },
+          {
+            "id": "e2e.cli-check",
+            "kind": "not-impacted",
+            "status": null
+          }
+        ]
+      },
+      {
+        "declared": "ROADMAP.md",
+        "agree": true,
+        "metrics": {
+          "corpus": 30,
+          "frontierSelected": 3,
+          "frontierSkipped": 27,
+          "frontierCost": 0,
+          "auditCost": 62117,
+          "frontierFailures": 0,
+          "auditFailures": 0,
+          "diagnoseExpansion": 0,
+          "detectedByDiagnose": 0,
+          "detectedOnlyByAudit": 0,
+          "blockingSelectorFailures": 0
+        },
+        "detections": [],
+        "decisions": [
+          {
+            "id": "oracle.insert-validation",
+            "kind": "mandatory",
+            "status": "pass"
+          },
+          {
+            "id": "oracle.query-order",
+            "kind": "not-impacted",
+            "status": null
+          },
+          {
+            "id": "oracle.tick-reflection",
+            "kind": "not-impacted",
+            "status": null
+          },
+          {
+            "id": "oracle.contacts-pairs",
+            "kind": "not-impacted",
+            "status": null
+          },
+          {
+            "id": "fingerprint.canonical",
+            "kind": "mandatory",
+            "status": "pass"
+          },
+          {
+            "id": "backend.validation-errors",
+            "kind": "not-impacted",
+            "status": null
+          },
+          {
+            "id": "backend.insert-remove",
+            "kind": "not-impacted",
+            "status": null
+          },
+          {
+            "id": "backend.move",
+            "kind": "not-impacted",
+            "status": null
+          },
+          {
+            "id": "backend.tick-reflect",
+            "kind": "not-impacted",
+            "status": null
+          },
+          {
+            "id": "reference.neighbors",
+            "kind": "not-impacted",
+            "status": null
+          },
+          {
+            "id": "reference.contacts",
+            "kind": "not-impacted",
+            "status": null
+          },
+          {
+            "id": "grid.neighbors-cell-border",
+            "kind": "not-impacted",
+            "status": null
+          },
+          {
+            "id": "grid.neighbors-after-move",
+            "kind": "not-impacted",
+            "status": null
+          },
+          {
+            "id": "grid.contacts-cell-border",
+            "kind": "not-impacted",
+            "status": null
+          },
+          {
+            "id": "traces.seeded-deterministic",
+            "kind": "mandatory",
+            "status": "pass"
+          },
+          {
+            "id": "traces.fixture-shape",
+            "kind": "not-impacted",
+            "status": null
+          },
+          {
+            "id": "run.violation-detection",
+            "kind": "not-impacted",
+            "status": null
+          },
+          {
+            "id": "run.evidence-render",
+            "kind": "not-impacted",
+            "status": null
+          },
+          {
+            "id": "integration.lifecycle",
+            "kind": "not-impacted",
+            "status": null
+          },
+          {
+            "id": "integration.empty-world",
+            "kind": "not-impacted",
+            "status": null
+          },
+          {
+            "id": "integration.duplicate-ids",
+            "kind": "not-impacted",
+            "status": null
+          },
+          {
+            "id": "integration.invalid-mutations",
+            "kind": "not-impacted",
+            "status": null
+          },
+          {
+            "id": "integration.repeated-tick",
+            "kind": "not-impacted",
+            "status": null
+          },
+          {
+            "id": "integration.seeded.reference",
+            "kind": "not-impacted",
+            "status": null
+          },
+          {
+            "id": "integration.seeded.grid",
+            "kind": "not-impacted",
+            "status": null
+          },
+          {
+            "id": "stress.long-seeded",
+            "kind": "not-impacted",
+            "status": null
+          },
+          {
+            "id": "diagnostic.first-divergence",
+            "kind": "not-impacted",
+            "status": null
+          },
+          {
+            "id": "diagnostic.grid-query-sweep",
+            "kind": "not-impacted",
+            "status": null
+          },
+          {
+            "id": "e2e.experiment",
+            "kind": "not-impacted",
+            "status": null
+          },
+          {
+            "id": "e2e.cli-check",
+            "kind": "not-impacted",
+            "status": null
+          }
+        ]
+      }
+    ]
+  }
+]
