@@ -16,6 +16,9 @@
     "isolatedModules": true,
     "esModuleInterop": true,
     "types": ["node", "bun"],
+    "paths": {
+      "@moritzbrantner/charts/plain": ["./node_modules/@moritzbrantner/charts/src/plain.tsx"]
+    },
     "plugins": [
       {
         "name": "next"

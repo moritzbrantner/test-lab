@@ -64,3 +64,20 @@ export function summarize({ metrics }: Run): string {
   }
   return `${work} The bug is found by ${metrics.frontierFailures} of them.`;
 }
+
+/** What the chosen tests are of all tests, in percent. */
+export function shares({ metrics }: Run) {
+  const share = (id: string, part: number, all: number, what: string) => ({
+    id,
+    label: `${number.format(part)} of ${number.format(all)} ${what}`,
+    value: Math.round((part / all) * 100),
+  });
+  const { frontierSelected, corpus, frontierCost, auditCost } = metrics;
+  return [
+    share("tests", frontierSelected, corpus, "tests"),
+    share("work", frontierCost, auditCost, "operations"),
+    ...(metrics.auditFailures > 0
+      ? [share("found", metrics.frontierFailures, metrics.auditFailures, "failing tests")]
+      : []),
+  ];
+}

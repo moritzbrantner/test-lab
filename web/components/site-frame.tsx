@@ -26,6 +26,11 @@ export function SiteFrame({ children }: { children: ReactNode }) {
           href: "https://github.com/moritzbrantner/ui",
           description: "Components, theme and this page frame.",
         },
+        {
+          label: "charts",
+          href: "https://github.com/moritzbrantner/charts",
+          description: "The bars that compare chosen tests with all tests.",
+        },
       ]}
     >
       <PageShell background="none" maxWidth="wide">
