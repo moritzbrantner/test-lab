@@ -1,5 +1,6 @@
 @import "@moritzbrantner/ui/studio/styles.css";
 @import "@moritzbrantner/ui/component-sources.css";
+@import "@moritzbrantner/charts/plain.css" layer(components);
 
 :root {
   --series-1: #257de0;

@@ -38,6 +38,21 @@ test("the table says why each test runs and what finds a failure", async ({ page
   await expect(page.locator('[data-runs="true"]')).toHaveCount(7);
 });
 
+test("the bars compare the chosen tests with all of them", async ({ page }) => {
+  await page.goto("selection/");
+  const bars = page.getByRole("list", { name: "Chosen tests compared with all tests" });
+  await expect(bars.getByRole("listitem")).toHaveText([
+    "7 of 30 tests23%",
+    "22,052 of 45,240 operations49%",
+    "4 of 10 failing tests40%",
+  ]);
+  await page.getByRole("button", { name: "No bug" }).click();
+  await expect(bars.getByRole("listitem")).toHaveText([
+    "7 of 30 tests23%",
+    "22,052 of 62,117 operations36%",
+  ]);
+});
+
 test("the page links to the other labs", async ({ page }) => {
   await page.goto("./");
   await page.getByRole("button", { name: "Labs" }).click();

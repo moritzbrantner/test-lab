@@ -1,5 +1,6 @@
 "use client";
 
+import { ChartBars } from "@moritzbrantner/charts/plain";
 import {
   Table,
   TableBody,
@@ -17,6 +18,7 @@ import {
   changeLabels,
   defectLabels,
   reasons,
+  shares,
   stages,
   summarize,
 } from "../lib/selection";
@@ -108,6 +110,13 @@ function SelectionView({ query, show }: Props) {
       <p role="status" className="max-w-3xl">
         {summarize(run)}
       </p>
+      <ChartBars
+        ariaLabel="Chosen tests compared with all tests"
+        bars={shares(run)}
+        className="max-w-3xl"
+        formatValue={(value) => `${value}%`}
+        maximum={100}
+      />
       <div className="overflow-x-auto">
         <Table>
           <TableHeader>
