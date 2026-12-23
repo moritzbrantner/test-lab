@@ -1,0 +1,25 @@
+{
+  "schemaVersion": 2,
+  "suite": "test-lab/selection",
+  "description": "What selecting tests by declared change runs and finds, against running every test. Every value is a count of tests or engine operations and must equal the committed results exactly.",
+  "scenarios": [
+    {
+      "id": "planted-defects",
+      "kind": "common",
+      "description": "Two planted defects and a correct engine, each with a matching, a neighbouring and a wrong declared change.",
+      "dimensions": {
+        "defects": "cell-border+stale-move+none",
+        "declared": "grid.query+grid.index+ROADMAP.md"
+      },
+      "correctnessEvidence": [
+        "running every test is the ground truth",
+        "every failure is given the stage that finds it"
+      ],
+      "metrics": [
+        { "name": "frontierCost", "unit": "operations", "direction": "lower", "signal": "operation-count", "blocking": true },
+        { "name": "auditCost", "unit": "operations", "direction": "lower", "signal": "operation-count", "blocking": true },
+        { "name": "detectedOnlyByAudit", "unit": "failures", "direction": "lower", "signal": "operation-count", "blocking": true }
+      ]
+    }
+  ]
+}

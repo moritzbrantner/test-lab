@@ -1,7 +1,7 @@
 // Replays traces against a backend, checks every boundary against the
 // oracle, and renders deterministic JSON-lines evidence.
 
-import type { BackendFactory, Command, Outcome, WorldConfig } from "./model.ts";
+import type { BackendFactory, Command, Outcome, Snapshot, WorldConfig } from "./model.ts";
 import { EMPTY_SNAPSHOT, fingerprint, oracleContacts, oracleStep } from "./oracle.ts";
 import type { Trace } from "./traces.ts";
 
@@ -20,7 +20,8 @@ export interface Boundary {
 export interface Violation {
   trace: string;
   index: number;
-  field: "outcome" | "snapshot" | "contacts";
+  /** `crash` ends the trace: the backend threw instead of answering. */
+  field: "outcome" | "snapshot" | "contacts" | "crash";
   expected: unknown;
   actual: unknown;
 }
@@ -36,13 +37,21 @@ export function runTrace(config: WorldConfig, factory: BackendFactory, trace: Tr
   const boundaries: Boundary[] = [];
   const violations: Violation[] = [];
   let spec = EMPTY_SNAPSHOT;
-  trace.commands.forEach((command, index) => {
+  for (const [index, command] of trace.commands.entries()) {
     const expected = oracleStep(config, spec, command);
     spec = expected.next;
-    const outcome = backend.apply(command);
-    const snap = backend.snapshot();
+    let outcome: Outcome;
+    let snap: Snapshot;
+    let contacts: number;
+    try {
+      outcome = backend.apply(command);
+      snap = backend.snapshot();
+      contacts = backend.contacts();
+    } catch {
+      violations.push({ trace: trace.name, index, field: "crash", expected: expected.outcome, actual: "crash" });
+      break;
+    }
     const fp = fingerprint(snap);
-    const contacts = backend.contacts();
     const check = (field: Violation["field"], want: unknown, got: unknown) => {
       if (JSON.stringify(want) !== JSON.stringify(got)) violations.push({ trace: trace.name, index, field, expected: want, actual: got });
     };
@@ -59,7 +68,7 @@ export function runTrace(config: WorldConfig, factory: BackendFactory, trace: Tr
       localContacts: contacts,
       fingerprint: fp,
     });
-  });
+  }
   return { trace: trace.name, boundaries, violations };
 }
 
