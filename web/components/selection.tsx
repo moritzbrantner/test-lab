@@ -49,6 +49,13 @@ function SelectionView({ query, show }: Props) {
     campaign.runs.find(({ declared }) => declared === query?.get("change")) ?? campaign.runs[0]!;
   const bugParam = campaign === campaigns[0] ? undefined : campaign.defect;
   const changeParam = run === campaign.runs[0] ? undefined : run.declared;
+  const rows = run.decisions
+    .map((decision, index) => ({
+      ...decision,
+      cost: campaign.tests[index]!.cost,
+      found: run.detections.find((entry) => entry.id === decision.id)?.stage,
+    }))
+    .sort((a, b) => Number(b.status !== null) - Number(a.status !== null));
   const first = (id: string, all: string[]) => (id === all[0] ? undefined : id);
 
   return (
@@ -57,8 +64,8 @@ function SelectionView({ query, show }: Props) {
         <div>
           <PageTitle>Run only the tests that matter</PageTitle>
           <PageDescription>
-            A selector picks tests from a description of the change. Running all of them shows what
-            it missed.
+            Choose a bug, and what the selector is told about the change that caused it. The
+            selector picks tests from that alone. Running all of them shows what it missed.
           </PageDescription>
         </div>
       </PageHeader>
@@ -117,32 +124,37 @@ function SelectionView({ query, show }: Props) {
         formatValue={(value) => `${value}%`}
         maximum={100}
       />
+      <p className="max-w-3xl text-sm text-muted-foreground">
+        The tests that run come first. “Failure found” is empty for a test that passes.
+      </p>
       <div className="overflow-x-auto">
         <Table>
           <TableHeader>
             <TableRow>
               <TableHead>Test</TableHead>
               <TableHead>Runs</TableHead>
-              <TableHead>Why</TableHead>
-              <TableHead>Failure found</TableHead>
+              <TableHead className="hidden md:table-cell">Why</TableHead>
+              <TableHead className="hidden md:table-cell">Failure found</TableHead>
               <TableHead className="text-right">Operations</TableHead>
             </TableRow>
           </TableHeader>
           <TableBody>
-            {run.decisions.map(({ id, kind, status }, index) => {
-              const detection = run.detections.find((entry) => entry.id === id);
-              return (
-                <TableRow key={id} data-runs={status !== null}>
-                  <TableCell className="font-mono text-sm">{id}</TableCell>
-                  <TableCell>{status ? "Yes" : "No"}</TableCell>
-                  <TableCell>{reasons[kind]}</TableCell>
-                  <TableCell>{detection ? stages[detection.stage] : ""}</TableCell>
-                  <TableCell className="text-right tabular-nums">
-                    {number.format(campaign.tests[index]!.cost)}
-                  </TableCell>
-                </TableRow>
-              );
-            })}
+            {rows.map(({ id, kind, status, cost, found }) => (
+              <TableRow key={id} data-runs={status !== null}>
+                <TableCell className="whitespace-normal">
+                  <span className="font-mono text-xs wrap-anywhere md:text-sm">{id}</span>
+                  {/* A phone has no room for these two columns. */}
+                  <span className="block text-sm text-muted-foreground md:hidden">
+                    {reasons[kind]}
+                    {found ? <span className="block">Failure found: {stages[found]}</span> : null}
+                  </span>
+                </TableCell>
+                <TableCell>{status ? "Yes" : "No"}</TableCell>
+                <TableCell className="hidden md:table-cell">{reasons[kind]}</TableCell>
+                <TableCell className="hidden md:table-cell">{found ? stages[found] : ""}</TableCell>
+                <TableCell className="text-right tabular-nums">{number.format(cost)}</TableCell>
+              </TableRow>
+            ))}
           </TableBody>
         </Table>
       </div>

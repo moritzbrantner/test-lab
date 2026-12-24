@@ -59,19 +59,23 @@ function BugView({ query, show }: { query?: URLSearchParams; show: Show }) {
         <div>
           <PageTitle>Find a bug with random commands</PageTitle>
           <PageDescription>
-            Every answer of a fast engine is compared with a slow, simple one. When they differ,
-            commands are left out until only the ones that matter remain.
+            Points move on a grid, and a fast engine says which ones are close together. Each of its
+            answers is compared with a slow, simple engine. When they differ, commands are left out
+            until only the ones that matter remain.
           </PageDescription>
         </div>
       </PageHeader>
-      <Choices
-        label="Engine"
-        choices={engines}
-        chosen={engine.id}
-        onChoose={(id) =>
-          show({ engine: id === engines[0]!.id ? undefined : id, history: historyParam }, "push")
-        }
-      />
+      <div className="grid gap-2">
+        <h2 className="font-medium">Engine to test</h2>
+        <Choices
+          label="Engine"
+          choices={engines}
+          chosen={engine.id}
+          onChoose={(id) =>
+            show({ engine: id === engines[0]!.id ? undefined : id, history: historyParam }, "push")
+          }
+        />
+      </div>
       <p>{engine.description}</p>
       <div className="flex flex-wrap items-center gap-4">
         <Button
@@ -104,7 +108,12 @@ function BugView({ query, show }: { query?: URLSearchParams; show: Show }) {
             )
           }
         />
-      ) : null}
+      ) : (
+        <p className="max-w-3xl text-muted-foreground">
+          There are no commands to show, because nothing went wrong. Choose an engine with a bug to
+          see the commands that expose it.
+        </p>
+      )}
     </PageContent>
   );
 }
@@ -124,7 +133,8 @@ function Example(props: {
         <SurfaceHeader>
           <SurfaceTitle>The commands that matter</SurfaceTitle>
           <SurfaceDescription>
-            Leaving out any one of them hides the bug. Positions run from 0 to {config.size - 1}.
+            Leaving out any one of them hides the bug. Choose a command to see the grid after it.
+            Positions run from 0 to {config.size - 1}.
           </SurfaceDescription>
         </SurfaceHeader>
         <SurfaceContent className="grid gap-4">
@@ -141,21 +151,27 @@ function Example(props: {
               onValueChange={([value = last]) => onStep(value)}
             />
           </div>
-          <ol className="grid gap-2">
+          <ol className="grid gap-1">
             {commands.map((command, index) => (
               <li
                 key={index}
                 aria-current={index + 1 === step ? "step" : undefined}
-                className="rounded-md px-3 py-2 tabular-nums aria-[current=step]:bg-primary/20"
+                className="rounded-md tabular-nums aria-[current=step]:bg-primary/20"
               >
-                {describeCommand(command)}
-                {index + 1 === last
-                  ? wrong.map((text) => (
-                      <p key={text} className="font-medium text-destructive">
-                        {text}
-                      </p>
-                    ))
-                  : null}
+                <Button
+                  variant="ghost"
+                  className="h-auto min-h-10 w-full flex-col items-start gap-0 px-3 py-2 text-left text-base font-normal whitespace-normal"
+                  onClick={() => onStep(index + 1)}
+                >
+                  <span>{describeCommand(command)}</span>
+                  {index + 1 === last
+                    ? wrong.map((text) => (
+                        <span key={text} className="font-medium text-destructive">
+                          {text}
+                        </span>
+                      ))
+                    : null}
+                </Button>
               </li>
             ))}
           </ol>
@@ -165,7 +181,11 @@ function Example(props: {
         <SurfaceHeader>
           <SurfaceTitle>Where everything really is</SurfaceTitle>
           <SurfaceDescription>
-            The lines are the cells the fast engine uses. The dashed circle is the area to search.
+            The lines are the cells the fast engine uses. Rings mark points that touch, which means
+            at most {config.contactRadius} apart.
+            {commands[step - 1]!.op === "query-neighbors"
+              ? " The dashed circle is the area to search."
+              : null}
           </SurfaceDescription>
         </SurfaceHeader>
         <SurfaceContent>
@@ -188,7 +208,7 @@ function WorldMap({ state, command }: { state: Snapshot; command: Command }) {
     <svg
       role="img"
       aria-label={names ? `World with ${names}` : "Empty world"}
-      viewBox={`-1 -1 ${size + 2} ${size + 2}`}
+      viewBox={`-1 -4 ${size + 2} ${size + 8}`}
       className="mx-auto w-full max-w-lg"
     >
       {lines.map((at) => (
@@ -215,6 +235,13 @@ function WorldMap({ state, command }: { state: Snapshot; command: Command }) {
           (other) =>
             other.id !== id && (other.x - x) ** 2 + (other.y - y) ** 2 <= contactRadius ** 2,
         );
+        // Of two points side by side, the lower one gets its name below, so both can be read.
+        const below = state.entities.some(
+          (other) =>
+            Math.abs(other.x - x) < 10 &&
+            Math.abs(other.y - y) < 6 &&
+            (other.y < y || (other.y === y && other.id < id)),
+        );
         return (
           <g key={id}>
             {near ? (
@@ -230,7 +257,7 @@ function WorldMap({ state, command }: { state: Snapshot; command: Command }) {
             <circle cx={x + 0.5} cy={y + 0.5} r={0.9} fill="var(--series-1)" />
             <text
               x={x + (x > size - 8 ? -1 : 2)}
-              y={y + (y < 4 ? 4 : -0.5)}
+              y={y + (below ? 3.6 : -0.5)}
               textAnchor={x > size - 8 ? "end" : "start"}
               className="fill-foreground"
               fontSize={2.6}

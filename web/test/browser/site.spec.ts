@@ -60,3 +60,20 @@ test("the page links to the other labs", async ({ page }) => {
     page.getByRole("dialog", { name: "Labs" }).getByRole("link", { name: /Cloth Lab/ }),
   ).toHaveAttribute("href", "https://moritzbrantner.github.io/cloth-lab/");
 });
+
+test("every page names itself and this lab in the tab", async ({ page }) => {
+  await page.goto("./");
+  await expect(page).toHaveTitle("Find a bug · Test Lab");
+  await page.goto("selection/");
+  await expect(page).toHaveTitle("Choose tests · Test Lab");
+});
+
+test("the table fits the screen and still says why a test is skipped", async ({ page }) => {
+  await page.goto("selection/");
+  const row = page.getByRole("row", { name: /^integration.seeded.grid/ });
+  await expect(row.getByText("A broader test covers it").filter({ visible: true })).toHaveCount(1);
+  const hidden = await page
+    .getByRole("table")
+    .evaluate((table) => table.scrollWidth - table.parentElement!.clientWidth);
+  expect(hidden).toBeLessThanOrEqual(0);
+});
