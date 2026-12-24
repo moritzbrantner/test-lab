@@ -99,7 +99,17 @@ export const addresses: Record<string, Shown> = {
 export type Event =
   | { type: "OPEN"; link: string; to: string }
   | { type: "PICK"; group: "Engine" | "Bug" | "Change"; button: string; value: string }
-  | { type: "OTHER COMMANDS" | "FIRST STEP" | "LAST STEP" | "BACK" | "FORWARD" | "RELOAD" };
+  | {
+      type:
+        | "OTHER COMMANDS"
+        | "FIRST STEP"
+        | "LAST STEP"
+        | "FIRST COMMAND"
+        | "LAST COMMAND"
+        | "BACK"
+        | "FORWARD"
+        | "RELOAD";
+    };
 
 export const events: Event[] = [
   { type: "OPEN", link: "Find a bug", to: "/" },
@@ -116,6 +126,8 @@ export const events: Event[] = [
   { type: "OTHER COMMANDS" },
   { type: "FIRST STEP" },
   { type: "LAST STEP" },
+  { type: "FIRST COMMAND" },
+  { type: "LAST COMMAND" },
   { type: "BACK" },
   { type: "FORWARD" },
   { type: "RELOAD" },
@@ -165,6 +177,19 @@ const fits = (context: Context, event: Event) =>
   target(context, event) === address(context) || context.at + 1 < depth;
 const isFind = (context: Context) => path(address(context)) === "/";
 
+const toFirst = {
+  guard: ({ context }: { context: Context }) =>
+    !!addresses[address(context)]!.command && !address(context).includes("step="),
+  actions: move((context) => {
+    const from = address(context);
+    return replace(context, `${from}${from.includes("?") ? "&" : "?"}step=1`);
+  }),
+};
+const toLast = {
+  guard: ({ context }: { context: Context }) => address(context).includes("step="),
+  actions: move((context) => replace(context, address(context).replace(/[?&]step=1$/, ""))),
+};
+
 export const machine = site.createMachine({
   context: { history: ["/"], at: 0 },
   on: {
@@ -180,18 +205,11 @@ export const machine = site.createMachine({
         isFind(context) && !address(context).includes("history=") && fits(context, event),
       actions: move(visit),
     },
-    "FIRST STEP": {
-      guard: ({ context }) =>
-        !!addresses[address(context)]!.command && !address(context).includes("step="),
-      actions: move((context) => {
-        const from = address(context);
-        return replace(context, `${from}${from.includes("?") ? "&" : "?"}step=1`);
-      }),
-    },
-    "LAST STEP": {
-      guard: ({ context }) => address(context).includes("step="),
-      actions: move((context) => replace(context, address(context).replace(/[?&]step=1$/, ""))),
-    },
+    // The slider and the list of commands do the same.
+    "FIRST STEP": toFirst,
+    "FIRST COMMAND": toFirst,
+    "LAST STEP": toLast,
+    "LAST COMMAND": toLast,
     BACK: {
       guard: ({ context }) => context.at > 0,
       actions: move((context) => ({ ...context, at: context.at - 1 })),

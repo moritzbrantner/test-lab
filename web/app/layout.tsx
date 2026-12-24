@@ -6,7 +6,8 @@ import { SiteFrame } from "../components/site-frame";
 import "./globals.css";
 
 export const metadata: Metadata = {
-  title: { default: "CRDT Lab", template: "%s | CRDT Lab" },
+  title: { default: "Test Lab", template: "%s · Test Lab" },
+  description: "Test methods judged by the defects they catch.",
 };
 
 export default function RootLayout({ children }: { children: ReactNode }) {

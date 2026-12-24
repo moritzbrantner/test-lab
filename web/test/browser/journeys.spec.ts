@@ -6,6 +6,9 @@ import { name, planJourneys, start } from "../journeys/plan";
 
 const { journeys } = planJourneys();
 
+const commands = (page: Page) =>
+  page.getByRole("region", { name: "Commands" }).getByRole("listitem").getByRole("button");
+
 async function act(page: Page, event: Event) {
   switch (event.type) {
     case "OPEN": {
@@ -22,6 +25,10 @@ async function act(page: Page, event: Event) {
       return page.getByRole("slider").press("Home");
     case "LAST STEP":
       return page.getByRole("slider").press("End");
+    case "FIRST COMMAND":
+      return commands(page).first().click();
+    case "LAST COMMAND":
+      return commands(page).last().click();
     case "BACK":
       return page.goBack();
     case "FORWARD":
