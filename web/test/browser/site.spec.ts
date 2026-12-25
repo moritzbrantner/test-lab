@@ -61,11 +61,20 @@ test("the page links to the other labs", async ({ page }) => {
   ).toHaveAttribute("href", "https://moritzbrantner.github.io/cloth-lab/");
 });
 
-test("every page names itself and this lab in the tab", async ({ page }) => {
-  await page.goto("./");
-  await expect(page).toHaveTitle("Find a bug · Test Lab");
-  await page.goto("selection/");
-  await expect(page).toHaveTitle("Choose tests · Test Lab");
+test("every page names itself and this lab in the tab and the link preview", async ({ page }) => {
+  for (const [address, title] of [
+    ["./", "Find a bug · Test Lab"],
+    ["selection/", "Choose tests · Test Lab"],
+  ] as const) {
+    await page.goto(address);
+    await expect(page).toHaveTitle(title);
+    const content = (name: string) => page.locator(`meta[property="${name}"]`);
+    await expect(content("og:title")).toHaveAttribute("content", title);
+    await expect(content("og:image")).toHaveAttribute(
+      "content",
+      "https://moritzbrantner.github.io/ui/previews/test-lab.png",
+    );
+  }
 });
 
 test("the table fits the screen and still says why a test is skipped", async ({ page }) => {
